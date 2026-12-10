@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>21 Days of Prayer</title>
+  <meta name="description" content="Daily prayer guides and scripture prompts for 21 Days of Prayer (January 4–24).">
+
+  <!-- Bold condensed display + clean sister sans-serif matching the event graphic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Full-page layered background (backgrounds/1.webp base + backgrounds/2.webp filter at 60% opacity) -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-base"></div>
+    <img id="page-bg-img" class="bg-image" alt="">
+    <div class="bg-filter"></div>
+  </div>
+
+  <!-- Subtle campaign progress track at very top edge -->
+  <div id="campaign-progress-track" class="progress-track" aria-hidden="true">
+    <div id="campaign-progress-fill" class="progress-fill"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Floating Header: Centered Concord Crown Logo + Screensaver Button -->
+    <header class="site-header">
+      <div class="site-header-inner">
+        <img
+          id="site-logo"
+          class="site-logo"
+          src="assets/Concord_Logo_Main_Grey.png"
+          alt="Concord"
+        >
+        <a class="header-screensaver-btn" href="screensaver.html">
+          <svg class="header-screensaver-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="5" y="2.25" width="10" height="15.5" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8.75 15H11.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="header-screensaver-short">Screensaver</span>
+          <span class="header-screensaver-full">Get Screensaver</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Centered Content -->
+    <main class="main-stage" id="main-stage" aria-live="polite">
+      <!-- Holding Screen (shown when today is before Jan 4 or after Jan 24) -->
+      <section id="holding-view" class="holding-view" hidden>
+        <div class="holding-card">
+          <span id="holding-badge" class="pill pill--neutral">January 4 – 24</span>
+          <h1 id="holding-title" class="holding-title">21 Days of Prayer</h1>
+          <p id="holding-message" class="holding-message"></p>
+          <p id="holding-subtext" class="holding-subtext"></p>
+          <div class="holding-actions">
+            <button type="button" id="browse-campaign-btn" class="primary-btn">
+              Browse the 21 Days
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Prayer Day View -->
+      <section id="day-view" class="day-view" hidden>
+        <!-- Date, Day Meta & Subtle Jump Controls -->
+        <div class="day-header">
+          <div class="day-meta">
+            <span id="day-date-label" class="day-date">January 4</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span id="day-number-label" class="day-count">Day 1 of 21</span>
+            <span id="dual-day-note" class="dual-day-note" hidden>
+              Includes Special Focus Card
+            </span>
+          </div>
+
+          <div class="day-controls">
+            <button type="button" id="today-btn" class="ghost-btn" hidden>
+              Back to Today
+            </button>
+            <div class="day-picker-wrap">
+              <label for="day-select" class="sr-only">Jump to a day</label>
+              <select id="day-select" class="day-select" aria-label="Jump to prayer day">
+                <!-- Populated by app.js -->
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Card Grid (1 card centered, or 2 cards side-by-side on desktop) -->
+        <div id="cards-container" class="cards-container">
+          <!-- Cards rendered by app.js -->
+        </div>
+
+        <!-- Share Button Row -->
+        <div class="share-row">
+          <button type="button" id="share-btn" class="share-btn">
+            <svg class="share-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 3.25V12.5M10 3.25L6.5 6.75M10 3.25L13.5 6.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4.25 11.75V15.25C4.25 16.0784 4.92157 16.75 5.75 16.75H14.25C15.0784 16.75 15.75 16.0784 15.75 15.25V11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Share this day</span>
+          </button>
+
+          <a
+            id="fb-share-btn"
+            class="share-btn"
+            href="https://www.facebook.com/sharer/sharer.php"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="share-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="16" height="16" rx="3.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M11.15 17.75V11.15H13.35L13.7 8.55H11.15V6.9C11.15 6.15 11.38 5.64 12.46 5.64H13.8V3.33C13.56 3.3 12.76 3.23 11.84 3.23C9.9 3.23 8.58 4.41 8.58 6.58V8.55H6.42V11.15H8.58V17.75H11.15Z" fill="currentColor"/>
+            </svg>
+            <span>Share on Facebook</span>
+          </a>
+        </div>
+
+        <!-- Prev / Next Navigation -->
+        <nav class="day-nav" aria-label="Prayer day navigation">
+          <button type="button" id="prev-btn" class="nav-btn nav-btn--prev">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="nav-btn-text">
+              <span class="nav-btn-dir">Previous</span>
+              <span id="prev-btn-sub" class="nav-btn-sub">Day 1</span>
+            </span>
+          </button>
+
+          <div class="nav-center-meta">
+            <span id="nav-position" class="nav-position">1 / 21</span>
+          </div>
+
+          <button type="button" id="next-btn" class="nav-btn nav-btn--next">
+            <span class="nav-btn-text">
+              <span class="nav-btn-dir">Next</span>
+              <span id="next-btn-sub" class="nav-btn-sub">Day 2</span>
+            </span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Use the arrows or keyboard <kbd>←</kbd> <kbd>→</kbd> to navigate between days.</p>
+    </footer>
+  </div>
+
+  <!-- First-Time Visitor Welcome Modal -->
+  <div
+    id="welcome-modal-overlay"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcome-modal-title"
+    hidden
+  >
+    <div class="modal-card" tabindex="-1">
+      <button type="button" id="welcome-modal-close" class="modal-close" aria-label="Close welcome message">
+        &#x2715;
+      </button>
+
+      <div class="modal-media">
+        <img
+          id="welcome-modal-card-img"
+          src="assets/card-01.jpg"
+          alt="21 Days of Prayer, Card 01"
+        >
+        <div
+          id="welcome-modal-card-placeholder"
+          class="modal-card-placeholder"
+          role="img"
+          aria-label="Card 01: 21 Days of Prayer"
+          hidden
+        >
+          <div class="placeholder-top">
+            <span class="placeholder-card-num">Card 01</span>
+            <span class="placeholder-date">Jan 4 – 24</span>
+          </div>
+          <div class="placeholder-center">
+            <span class="placeholder-day">Campaign Opener</span>
+            <p class="placeholder-title">21 Days of Prayer</p>
+          </div>
+          <div class="placeholder-bottom">
+            <span class="placeholder-kind">Concord</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-content">
+        <h2 id="welcome-modal-title" class="modal-title">21 Days of Prayer</h2>
+        <p class="modal-date">January 4–24, 2027</p>
+
+        <div class="modal-body">
+          <p>For 21 days, Concord is setting aside time every day to seek God together in prayer.</p>
+          <p>Come back each morning for the daily Scripture and prayer focus, or use the arrows to revisit a day or read ahead.</p>
+
+          <div class="modal-screensaver">
+            <p class="modal-screensaver-heading"><strong>Set a daily reminder on your screen:</strong></p>
+            <p class="modal-screensaver-copy">Save our 21 Days of Prayer Screensaver for your phone lock screen or computer background. Every time you pick up your phone, let it prompt you to pause, pray, and stay connected with what God is doing in this season.</p>
+            <a class="modal-screensaver-link" href="screensaver.html">Get the Screensaver &#x2192;</a>
+          </div>
+
+          <div class="modal-schedule">
+            <p class="modal-schedule-heading"><strong>Join us in person:</strong></p>
+            <p class="modal-schedule-line">Monday – Friday · 6:00 AM</p>
+            <p class="modal-schedule-line">Saturdays · 8:00 AM</p>
+            <a
+              id="church-address-link"
+              class="modal-address-link"
+              href="https://maps.google.com/?q=Concord+Baptist+Church,+640+Main+St+%231854,+Clermont,+GA+30527"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="modal-address-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 17.5C10 17.5 15.5 12.6 15.5 8.25C15.5 5.21243 13.0376 2.75 10 2.75C6.96243 2.75 4.5 5.21243 4.5 8.25C4.5 12.6 10 17.5 10 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="10" cy="8.25" r="2" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Concord Baptist Church · 640 Main St #1854, Clermont, GA 30527</span>
+            </a>
+          </div>
+        </div>
+
+        <button type="button" id="welcome-modal-cta" class="modal-cta">
+          Begin Praying &#x2192;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Share / Copy Link feedback) -->
+  <div id="share-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    Link copied!
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

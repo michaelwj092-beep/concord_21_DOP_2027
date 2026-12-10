@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>21 Days of Prayer Screensaver | Concord</title>
+  <meta name="description" content="Save the 21 Days of Prayer Screensaver for your phone or computer as a daily reminder to pray.">
+
+  <!-- Open Graph / Twitter Share Preview -->
+  <meta property="og:title" content="21 Days of Prayer Screensaver | Concord">
+  <meta property="og:description" content="Save the 21 Days of Prayer Screensaver for your phone or computer as a daily reminder to pray.">
+  <meta property="og:image" content="screensavers/21_dop_screensaver_desktop.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="screensavers/21_dop_screensaver_desktop.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+      --font-sans: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --bg-darkest: #1a1a18;
+      --surface-primary: #1c1c1a;
+      --accent-olive: #4a5e2a;
+      --accent-olive-hover: #5a7234;
+      --accent-ochre: #cf9552;
+      --text-cream: #ede5d2;
+      --text-tan: #c9b99a;
+      --border-cream: rgba(237, 229, 210, 0.3);
+      --radius-sharp: 2px;
+      --shadow-stamp: 3px 3px 0 rgba(0, 0, 0, 0.48);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-darkest);
+      color: var(--text-cream);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-darkest);
+    }
+
+    /* Floating Top Bar: Sharp Print-Block Back Button + Centered Phone/Computer Toggle */
+    .top-bar {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      pointer-events: none;
+    }
+
+    .back-link {
+      position: absolute;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sharp);
+      background: rgba(26, 26, 24, 0.88);
+      border: 1px solid var(--border-cream);
+      color: var(--text-cream);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: auto;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .back-link:hover {
+      background: var(--text-cream);
+      border-color: var(--text-cream);
+      color: var(--bg-darkest);
+    }
+
+    .back-label-short,
+    .back-label-full {
+      display: none;
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: var(--radius-sharp);
+      background: rgba(26, 26, 24, 0.9);
+      border: 1px solid var(--border-cream);
+      box-shadow: var(--shadow-stamp);
+      pointer-events: auto;
+    }
+
+    .toggle button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-tan);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      padding: 8px 15px;
+      border-radius: var(--radius-sharp);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .toggle button.active {
+      background: var(--accent-olive);
+      color: var(--text-cream);
+    }
+
+    .toggle button:focus-visible,
+    .back-link:focus-visible,
+    .dl-btn:focus-visible {
+      outline: 2px solid var(--accent-ochre);
+      outline-offset: 2px;
+    }
+
+    /* Full-Screen Wallpaper Preview */
+    .wallpaper-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      -webkit-touch-callout: default;
+      user-select: none;
+    }
+
+    .wallpaper-img.hidden {
+      display: none;
+    }
+
+    /* Bottom Gradient Instruction Banner */
+    .banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 15;
+      padding: 52px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(
+        to top,
+        rgba(22, 22, 20, 0.96) 0%,
+        rgba(22, 22, 20, 0.8) 60%,
+        rgba(22, 22, 20, 0) 100%
+      );
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+
+    .pointer-icon {
+      font-size: 24px;
+      line-height: 1;
+      margin-bottom: 2px;
+      animation: pulseTap 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseTap {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(-5px) scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    .step {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-cream);
+      max-width: 480px;
+    }
+
+    .sub {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-tan);
+      max-width: 400px;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      padding: 11px 28px;
+      border-radius: var(--radius-sharp);
+      border: 1px solid rgba(237, 229, 210, 0.24);
+      background: var(--accent-olive);
+      color: var(--text-cream);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-stamp);
+      pointer-events: auto;
+      transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .dl-btn:hover {
+      background: var(--accent-olive-hover);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.48);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (min-width: 480px) {
+      .back-link {
+        height: auto;
+        padding: 9px 13px;
+        font-size: 14.5px;
+      }
+
+      .back-label-short {
+        display: inline;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .top-bar {
+        top: 18px;
+        padding: 0 20px;
+      }
+
+      .back-link {
+        left: 20px;
+        padding: 9px 15px;
+        font-size: 15px;
+      }
+
+      .back-label-short {
+        display: none;
+      }
+
+      .back-label-full {
+        display: inline;
+      }
+
+      .toggle button {
+        font-size: 16px;
+        padding: 9px 18px;
+      }
+
+      .step {
+        font-size: 25px;
+      }
+
+      .sub {
+        font-size: 14.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pointer-icon {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a class="back-link" href="index.html" aria-label="Back to 21 Days of Prayer">
+      <span aria-hidden="true">&#x2190;</span>
+      <span class="back-label-short">Back</span>
+      <span class="back-label-full">Prayer Cards</span>
+    </a>
+
+    <div class="toggle" role="tablist" aria-label="Choose device screensaver">
+      <button type="button" id="btnPhone" class="active" role="tab" aria-selected="true">
+        &#x1F4F1; Phone
+      </button>
+      <button type="button" id="btnDesktop" role="tab" aria-selected="false">
+        &#x1F4BB; Computer
+      </button>
+    </div>
+  </div>
+
+  <main class="stage">
+    <img
+      id="phoneImg"
+      class="wallpaper-img"
+      src="screensavers/21_dop_screensaver_phone.png"
+      alt="21 Days of Prayer Screensaver for phone"
+    >
+    <img
+      id="desktopImg"
+      class="wallpaper-img hidden"
+      src="screensavers/21_dop_screensaver_desktop.png"
+      alt="21 Days of Prayer Screensaver for computer"
+    >
+  </main>
+
+  <div class="banner" aria-live="polite">
+    <div id="pointerIcon" class="pointer-icon" aria-hidden="true">&#x1F446;</div>
+    <p id="stepText" class="step">Press &amp; hold the photo</p>
+    <p id="subText" class="sub">
+      Then tap "Save" or "Add to Photos." Open it in your Photos app and set it as your wallpaper.
+    </p>
+    <a
+      id="dlBtn"
+      class="dl-btn hidden"
+      href="screensavers/21_dop_screensaver_desktop.png"
+      download="21-days-of-prayer-wallpaper.png"
+    >
+      Download Image
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const btnPhone = document.getElementById("btnPhone");
+      const btnDesktop = document.getElementById("btnDesktop");
+      const phoneImg = document.getElementById("phoneImg");
+      const desktopImg = document.getElementById("desktopImg");
+      const pointerIcon = document.getElementById("pointerIcon");
+      const stepText = document.getElementById("stepText");
+      const subText = document.getElementById("subText");
+      const dlBtn = document.getElementById("dlBtn");
+
+      function setMode(mode) {
+        const isPhone = mode === "phone";
+
+        btnPhone.classList.toggle("active", isPhone);
+        btnPhone.setAttribute("aria-selected", String(isPhone));
+        btnDesktop.classList.toggle("active", !isPhone);
+        btnDesktop.setAttribute("aria-selected", String(!isPhone));
+
+        phoneImg.classList.toggle("hidden", !isPhone);
+        desktopImg.classList.toggle("hidden", isPhone);
+        pointerIcon.classList.toggle("hidden", !isPhone);
+        dlBtn.classList.toggle("hidden", isPhone);
+
+        if (isPhone) {
+          stepText.textContent = "Press & hold the photo";
+          subText.textContent =
+            'Then tap "Save" or "Add to Photos." Open it in your Photos app and set it as your wallpaper.';
+        } else {
+          stepText.textContent = "Save this image, then set it as your background";
+          subText.textContent =
+            'Right-click the photo and choose "Save Image As," or use the button below. Then set it as your desktop background from your computer\'s display settings.';
+        }
+      }
+
+      btnPhone.addEventListener("click", () => setMode("phone"));
+      btnDesktop.addEventListener("click", () => setMode("desktop"));
+
+      setMode("phone");
+    })();
+  </script>
+</body>
+</html>
