@@ -1041,11 +1041,12 @@ init();
 
   async function handleShareClick() {
     const title = "21 Days of Prayer | Concord";
+    const text = "Join Concord for 21 Days of Prayer (January 4–24, 2027).";
     const url = window.location.origin + window.location.pathname;
 
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share({ title, url });
+        await navigator.share({ title, text, url });
         showShareToast("Link copied!");
         return;
       } catch (err) {
@@ -1068,11 +1069,31 @@ init();
     shareBtn.addEventListener("click", handleShareClick);
   }
 
-  // Facebook Share Button (opens base URL in a new tab)
+  // Facebook Share Button (dynamically targets the active day's static OG page: day/X.html)
   const fbShareBtn = document.getElementById("fb-share-btn");
   if (fbShareBtn) {
-    const baseUrl = window.location.origin + window.location.pathname;
-    fbShareBtn.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(baseUrl)}`;
+    function syncFacebookShareUrl() {
+      const baseHref = window.location.origin + window.location.pathname;
+      const entry =
+        state.currentDayIndex !== null ? CAMPAIGN_DAYS[state.currentDayIndex] : null;
+      const targetUrl = entry
+        ? new URL(`day/${entry.day}.html`, baseHref).href
+        : baseHref;
+      fbShareBtn.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(targetUrl)}`;
+    }
+
+    syncFacebookShareUrl();
+
+    if (els.dayNumberLabel && typeof MutationObserver === "function") {
+      const dayObserver = new MutationObserver(syncFacebookShareUrl);
+      dayObserver.observe(els.dayNumberLabel, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    }
+
+    fbShareBtn.addEventListener("click", syncFacebookShareUrl);
   }
 
   // 4. Mobile Touch Swipe Navigation (Left = Next day, Right = Previous day)
