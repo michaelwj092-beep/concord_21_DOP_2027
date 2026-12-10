@@ -455,6 +455,142 @@ const CAMPAIGN_DAYS = [
   },
 ];
 
+/**
+ * Official ESV Scripture Passages (English Standard Version)
+ * Short passages (1-3 verses) display in full; longer passages (4+ verses)
+ * show a 3-line preview with a "Read Full Passage" toggle above the prayer prompt.
+ */
+const ESV_PASSAGES = {
+  "Ephesians 6:10-20": {
+    long: true,
+    verses: [
+      { num: 10, text: "Finally, be strong in the Lord and in the strength of his might." },
+      { num: 11, text: "Put on the whole armor of God, that you may be able to stand against the schemes of the devil." },
+      { num: 12, text: "For we do not wrestle against flesh and blood, but against the rulers, against the authorities, against the cosmic powers over this present darkness, against the spiritual forces of evil in the heavenly places." },
+      { num: 13, text: "Therefore take up the whole armor of God, that you may be able to withstand in the evil day, and having done all, to stand firm." },
+      { num: 14, text: "Stand therefore, having fastened on the belt of truth, and having put on the breastplate of righteousness," },
+      { num: 15, text: "and, as shoes for your feet, having put on the readiness given by the gospel of peace." },
+      { num: 16, text: "In all circumstances take up the shield of faith, with which you can extinguish all the flaming darts of the evil one;" },
+      { num: 17, text: "and take the helmet of salvation, and the sword of the Spirit, which is the word of God," },
+      { num: 18, text: "praying at all times in the Spirit, with all prayer and supplication. To that end, keep alert with all perseverance, making supplication for all the saints," },
+      { num: 19, text: "and also for me, that words may be given to me in opening my mouth boldly to proclaim the mystery of the gospel," },
+      { num: 20, text: "for which I am an ambassador in chains, that I may declare it boldly, as I ought to speak." },
+    ],
+  },
+  "Colossians 3:12-17": {
+    long: true,
+    verses: [
+      { num: 12, text: "Put on then, as God's chosen ones, holy and beloved, compassionate hearts, kindness, humility, meekness, and patience," },
+      { num: 13, text: "bearing with one another and, if one has a complaint against another, forgiving each other; as the Lord has forgiven you, so you also must forgive." },
+      { num: 14, text: "And above all these put on love, which binds everything together in perfect harmony." },
+      { num: 15, text: "And let the peace of Christ rule in your hearts, to which indeed you were called in one body. And be thankful." },
+      { num: 16, text: "Let the word of Christ dwell in you richly, teaching and admonishing one another in all wisdom, singing psalms and hymns and spiritual songs, with thankfulness in your hearts to God." },
+      { num: 17, text: "And whatever you do, in word or deed, do everything in the name of the Lord Jesus, giving thanks to God the Father through him." },
+    ],
+  },
+  "Galatians 5:22-24": {
+    long: false,
+    verses: [
+      { num: 22, text: "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness," },
+      { num: 23, text: "gentleness, self-control; against such things there is no law." },
+      { num: 24, text: "And those who belong to Christ Jesus have crucified the flesh with its passions and desires." },
+    ],
+  },
+  "John 15:9-11": {
+    long: false,
+    verses: [
+      { num: 9, text: "As the Father has loved me, so have I loved you. Abide in my love." },
+      { num: 10, text: "If you keep my commandments, you will abide in my love, just as I have kept my Father's commandments and abide in his love." },
+      { num: 11, text: "These things I have spoken to you, that my joy may be in you, and that your joy may be full." },
+    ],
+  },
+  "Isaiah 26:3": {
+    long: false,
+    verses: [
+      { num: 3, text: "You keep him in perfect peace whose mind is stayed on you, because he trusts in you." },
+    ],
+  },
+  "1 Corinthians 15:58": {
+    long: false,
+    verses: [
+      { num: 58, text: "Therefore, my beloved brothers, be steadfast, immovable, always abounding in the work of the Lord, knowing that in the Lord your labor is not in vain." },
+    ],
+  },
+  "Titus 3:3-7": {
+    long: true,
+    verses: [
+      { num: 3, text: "For we ourselves were once foolish, disobedient, led astray, slaves to various passions and pleasures, passing our days in malice and envy, hated by others and hating one another." },
+      { num: 4, text: "But when the goodness and loving kindness of God our Savior appeared," },
+      { num: 5, text: "he saved us, not because of works done by us in righteousness, but according to his own mercy, by the washing of regeneration and renewal of the Holy Spirit," },
+      { num: 6, text: "whom he poured out on us richly through Jesus Christ our Savior," },
+      { num: 7, text: "so that being justified by his grace we might become heirs according to the hope of eternal life." },
+    ],
+  },
+  "Matthew 5:16": {
+    long: false,
+    verses: [
+      { num: 16, text: "In the same way, let your light shine before others, so that they may see your good works and give glory to your Father who is in heaven." },
+    ],
+  },
+  "Acts 2:42": {
+    long: false,
+    verses: [
+      { num: 42, text: "And they devoted themselves to the apostles' teaching and the fellowship, to the breaking of bread and the prayers." },
+    ],
+  },
+  "Galatians 6:9-10": {
+    long: false,
+    verses: [
+      { num: 9, text: "And let us not grow weary of doing good, for in due season we will reap, if we do not give up." },
+      { num: 10, text: "So then, as we have opportunity, let us do good to everyone, and especially to those who are of the household of faith." },
+    ],
+  },
+  "1 Peter 3:14-17": {
+    long: true,
+    verses: [
+      { num: 14, text: "But even if you should suffer for righteousness' sake, you will be blessed. Have no fear of them, nor be troubled," },
+      { num: 15, text: "but in your hearts honor Christ the Lord as holy, always being prepared to make a defense to anyone who asks you for a reason for the hope that is in you; yet do it with gentleness and respect," },
+      { num: 16, text: "having a good conscience, so that, when you are slandered, those who revile your good behavior in Christ may be put to shame." },
+      { num: 17, text: "For it is better to suffer for doing good, if that should be God's will, than for doing evil." },
+    ],
+  },
+  "Proverbs 25:28": {
+    long: false,
+    verses: [
+      { num: 28, text: "A man without self-control is like a city broken into and left without walls." },
+    ],
+  },
+  "1 John 3:18": {
+    long: false,
+    verses: [
+      { num: 18, text: "Little children, let us not love in word or talk but in deed and in truth." },
+    ],
+  },
+  "Hebrews 10:23-25": {
+    long: false,
+    verses: [
+      { num: 23, text: "Let us hold fast the confession of our hope without wavering, for he who promised is faithful." },
+      { num: 24, text: "And let us consider how to stir up one another to love and good works," },
+      { num: 25, text: "not neglecting to meet together, as is the habit of some, but encouraging one another, and all the more as you see the Day drawing near." },
+    ],
+  },
+  "Colossians 3:23-24": {
+    long: false,
+    verses: [
+      { num: 23, text: "Whatever you do, work heartily, as for the Lord and not for men," },
+      { num: 24, text: "knowing that from the Lord you will receive the inheritance as your reward. You are serving the Lord Christ." },
+    ],
+  },
+  "Romans 10:13-15": {
+    long: false,
+    verses: [
+      { num: 13, text: "For \"everyone who calls on the name of the Lord will be saved.\"" },
+      { num: 14, text: "How then will they call on him in whom they have not believed? And how are they to believe in him of whom they have never heard? And how are they to hear without someone preaching?" },
+      { num: 15, text: "And how are they to preach unless they are sent? As it is written, \"How beautiful are the feet of those who preach the good news!\"" },
+    ],
+  },
+};
+
 /* ==========================================================================
    Helpers & State
    ========================================================================== */
@@ -714,8 +850,47 @@ function createCardElement(card, dayEntry) {
   if (card.scripture) {
     const scripture = document.createElement("p");
     scripture.className = "card-scripture";
-    scripture.textContent = card.scripture;
+    scripture.textContent = `${card.scripture} · ESV`;
     body.appendChild(scripture);
+
+    const passage = ESV_PASSAGES[card.scripture];
+    if (passage && Array.isArray(passage.verses) && passage.verses.length > 0) {
+      const box = document.createElement("div");
+      box.className = passage.long ? "scripture-box is-clamped" : "scripture-box";
+
+      const textP = document.createElement("p");
+      textP.className = "scripture-text";
+      const showNums = passage.verses.length > 1;
+
+      passage.verses.forEach((v, idx) => {
+        if (idx > 0) textP.appendChild(document.createTextNode(" "));
+        if (showNums) {
+          const sup = document.createElement("sup");
+          sup.className = "verse-num";
+          sup.textContent = String(v.num);
+          textP.appendChild(sup);
+        }
+        textP.appendChild(document.createTextNode(v.text));
+      });
+
+      box.appendChild(textP);
+
+      if (passage.long) {
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "scripture-toggle";
+        toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.textContent = "Read Full Passage ↓";
+        toggleBtn.addEventListener("click", () => {
+          const isNowClamped = box.classList.toggle("is-clamped");
+          toggleBtn.setAttribute("aria-expanded", String(!isNowClamped));
+          toggleBtn.textContent = isNowClamped ? "Read Full Passage ↓" : "Show Less ↑";
+        });
+        box.appendChild(toggleBtn);
+      }
+
+      body.appendChild(box);
+    }
   } else if (card.subtitle) {
     const subtitle = document.createElement("p");
     subtitle.className = "card-scripture";
@@ -724,6 +899,12 @@ function createCardElement(card, dayEntry) {
   }
 
   if (card.prompt) {
+    if (card.scripture) {
+      const promptLabel = document.createElement("p");
+      promptLabel.className = "card-prompt-label";
+      promptLabel.textContent = "Prayer Focus";
+      body.appendChild(promptLabel);
+    }
     const prompt = document.createElement("p");
     prompt.className = "card-prompt";
     prompt.textContent = card.prompt;
@@ -1094,6 +1275,70 @@ init();
     }
 
     fbShareBtn.addEventListener("click", syncFacebookShareUrl);
+  }
+
+  // Instagram Share Button (shares active day's actual card image via native file share on mobile, or downloads on desktop)
+  const igShareBtn = document.getElementById("ig-share-btn");
+  async function handleInstagramShareClick() {
+    const entry =
+      state.currentDayIndex !== null ? CAMPAIGN_DAYS[state.currentDayIndex] : null;
+    if (!entry) return;
+
+    const dailyCard = entry.cards.find((c) => c.kind === "daily") || entry.cards[0];
+    const imageUrl = buildAssetUrl(dailyCard.filename);
+    const downloadName = `21-days-of-prayer-day-${entry.day}.jpg`;
+    const shareTitle = `Day ${entry.day}: ${dailyCard.title} | 21 Days of Prayer`;
+
+    try {
+      const response = await fetch(imageUrl);
+      if (response.ok) {
+        const blob = await response.blob();
+        const file = new File([blob], downloadName, {
+          type: blob.type || "image/jpeg",
+        });
+
+        if (
+          typeof navigator.share === "function" &&
+          typeof navigator.canShare === "function" &&
+          navigator.canShare({ files: [file] })
+        ) {
+          await navigator.share({
+            files: [file],
+            title: shareTitle,
+          });
+          return;
+        }
+
+        // Desktop / fallback: save the active day's card image so user can upload to Instagram
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.download = downloadName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        showShareToast("Card saved! Upload to Instagram");
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        return;
+      }
+    }
+
+    // Direct anchor download fallback if fetch fails
+    const fallbackLink = document.createElement("a");
+    fallbackLink.href = imageUrl;
+    fallbackLink.download = downloadName;
+    document.body.appendChild(fallbackLink);
+    fallbackLink.click();
+    document.body.removeChild(fallbackLink);
+    showShareToast("Card saved! Upload to Instagram");
+  }
+
+  if (igShareBtn) {
+    igShareBtn.addEventListener("click", handleInstagramShareClick);
   }
 
   // 4. Mobile Touch Swipe Navigation (Left = Next day, Right = Previous day)
